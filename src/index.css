@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5F3EE;
+  --color-ivory-deep: #ECE9E1;
+  --color-ink: #202522;
+  --color-muted: #85877F;
+  --color-muted-dark: #5C5E57;
+  --color-accent: #315CF5;
+  --color-forest: #176B50;
+  --color-ochre: #D77A43;
+  --color-obsidian: #171C24;
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F5F3EE;
+    color: #202522;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #F5F3EE;
+    color: #202522;
+    overflow-x: clip;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline rules for editorial layout */
+.rule-b {
+  border-bottom: 1px solid rgba(32, 37, 34, 0.14);
+}
+.rule-t {
+  border-top: 1px solid rgba(32, 37, 34, 0.14);
+}
+.rule-l {
+  border-left: 1px solid rgba(32, 37, 34, 0.14);
+}
+.rule-r {
+  border-right: 1px solid rgba(32, 37, 34, 0.14);
+}
+
+.rule-dark-b {
+  border-bottom: 1px solid rgba(245, 243, 238, 0.12);
+}
+.rule-dark-t {
+  border-top: 1px solid rgba(245, 243, 238, 0.12);
+}
+
+/* Subtle custom animations for the hero editorial data visual */
+@keyframes drawCurve {
+  from {
+    stroke-dashoffset: 1200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes floatNode {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.hero-curve-draw {
+  stroke-dasharray: 1200;
+  animation: drawCurve 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-curve-draw-slow {
+  stroke-dasharray: 1200;
+  animation: drawCurve 2.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-node-float {
+  animation: floatNode 5s ease-in-out infinite;
+}
+
+.hero-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulseRing 3s ease-out infinite;
+}
+
+/* Refined focus states for native selects */
+select:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 1.5px solid #315CF5;
+  outline-offset: 2px;
+}
+
+/* Smooth slide-over drawer animation */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.drawer-enter {
+  animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.backdrop-enter {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-curve-draw,
+  .hero-curve-draw-slow,
+  .hero-node-float,
+  .hero-pulse-ring,
+  .drawer-enter,
+  .backdrop-enter {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
