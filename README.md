@@ -2,6 +2,8 @@
 
 **India Tax Revenue Intelligence** — an editorial-style financial analytics platform for exploring Indian GST (Goods and Services Tax) collections, composition trends, statistical anomalies, and time-series forecasts.
 
+**Live Demo:** [anugrah678.github.io/taxscope](https://anugrah678.github.io/taxscope/)
+
 > **Disclaimer (`DEMO DATA`):** All revenue figures in this repository are generated deterministically from a synthetic dataset structured after public Ministry of Finance, GSTN, and RBI schemas. They are intended for product demonstration and analytical testing only and must not be cited as official government filings.
 
 ---
